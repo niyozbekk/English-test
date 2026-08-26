@@ -1,1 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>English Grammar Test</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f4f7;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.student-info {
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.question {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.question p {
+    font-weight: bold;
+}
+
+label {
+    display: block;
+    padding: 6px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+}
+
+#result {
+    margin-top: 25px;
+    padding: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>English Grammar Test</h1>
+
+<div class="student-info">
+<label><b>Ism va familiyangiz:</b></label>
+<input type="text" id="fullname" placeholder="Ism va familiyangizni kiriting">
+</div>
+
+<form id="testForm">
+
+<script>
+const questions = [
+["Lisa _____ me a lift because I _____ the bus.",
+["gave / missed","have given / have missed","gave / had missed","had gave / missed"],"A"],
+
+["I _____ her for everything she _____.",
+["thanking / did","thanked / had done","have thanked / has done","had thanked / had done"],"B"],
+
+["When I got to the office, I _____ that I _____ to lock the front door.",
+["had realized / forget","realized / had forgotten","realized / forget","had realized / had forgotten"],"B"],
+
+["After they _____ their work, they ___ home.",
+["had finished / went","finished / went","had finished / had gone","finished / had gone"],"B"],
+
+["I _____ you at 8.00, but you _____ just _____ out.",
+["call / have / gone","called / have / gone","called / had / gone","have called / have / gone"],"C"],
+
+["I took my family to Paris last year. I _____ there as a student, so I _____ my way around.",
+["was / know","were / knew","had been / have known","had been / knew"],"D"],
+
+["After I _____ to the news, I _____ to bed.",
+["listened / went","had listened / went","have listened / had gone","listen / go"],"A"],
+
+["He _____ he was at school the day before.",
+["says","told","said","is telling"],"C"],
+
+["Sandra _____ Bob that she didn’t see the Taj Mahal.",
+["told","tells","said","talked"],"C"],
+
+["Why did you _____ that?",
+["talk","said","tell","say"],"D"],
+
+["Could I ______ your pen?",
+["give","lend","borrow","make"],"C"],
+
+["I’m English. I come from Brighton. In Paris I am a _____.",
+["cooker","stranger","travel","foreigner"],"D"],
+
+["The police _____ find the man who had stolen my car. He was sent to prison.",
+["can","could","managed to","couldn’t"],"B"],
+
+["My grandfather _____ speak four languages when he was alive.",
+["can","could","managed to","couldn’t"],"B"],
+
+["When we got to the top of the mountain we _____ see for miles.",
+["can","could","managed","couldn’t"],"B"],
+
+["In my country you _____ get married when you’re sixteen.",
+["can","could","managed to","couldn’t"],"D"],
+
+["Speak up! I _____ hear you!",
+["can","could","can’t","couldn’t"],"C"],
+
+["_____ I borrow your dictionary?",
+["Can’t","Could","Manage to","Couldn’t"],"B"],
+
+["Where have you ____? You’re so brown!",
+["been","in gone","done","being"],"A"],
+
+["Are you going to the shops this afternoon? No, I’ve already _____. I went this morning.",
+["going","gone","been","being"],"C"],
+
+["Can I speak to Jenny, please? I’m afraid she’s _____ to lunch. Can I take a message?",
+["going","gone","been","being"],"B"],
+
+["I’ve never _____ to Australia, but I’d like to go.",
+["went","gone","been","being"],"C"],
+
+["When’s your holiday? We’ve already _____. We went to France.",
+["gone","were","been","being"],"C"],
+
+["Where’s Harry these days? Didn’t you know? He’s _____ to another company.",
+["went","gone","been","being"],"B"],
+
+["The Prime Minister of Italy _____.",
+["has been resigned","have resigned","resigned","has resigned"],"D"],
+
+["It _____ that the Government would do something to relieve the situation.",
+["is assumed","assumed","was assuming","was assumed"],"D"],
+
+["The man who ______ by a snake was given a serum.",
+["is bitten","has been bitten","had been bitten","had bitten"],"C"],
+
+["A cease-fire ______ expected to ______ later this month.",
+["was / be declaring","is / be declared","is / declare","has expected / to be declared"],"B"],
+
+["A great deal of research ______ into the possible causes of cancer.",
+["are being done","have been done","has been done","has done"],"C"],
+
+["She promised that she ______ hospital until she ______ better.",
+["would not leave / was","wouldn’t leave / would be","doesn’t leave / was","didn’t leave / was"],"A"]
+];
+
+const letters = ["A", "B", "C", "D"];
+
+document.write(questions.map((q, index) => `
+<div class="question">
+<p>${index + 1}. ${q[0]}</p>
+${q[1].map((option, i) => `
+<label>
+<input type="radio" name="q${index}" value="${letters[i]}">
+${letters[i]}) ${option}
+</label>
+`).join("")}
+</div>
+`).join(""));
+</script>
+
+<button type="button" onclick="checkTest()">Testni yakunlash</button>
+
+</form>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+function checkTest() {
+
+    const fullname = document.getElementById("fullname").value.trim();
+
+    if (fullname === "") {
+        alert("Iltimos, ism va familiyangizni kiriting!");
+        return;
+    }
+
+    let score = 0;
+    let unanswered = 0;
+
+    questions.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+
+        if (!selected) {
+            unanswered++;
+        } else if (selected.value === q[2]) {
+            score++;
+        }
+    });
+
+    if (unanswered > 0) {
+        alert("Sizda " + unanswered + " ta javobsiz savol bor!");
+        return;
+    }
+
+    document.getElementById("result").innerHTML =
+        "Talaba: " + fullname + "<br><br>" +
+        "Natijangiz: " + score + " / 30";
+}
+</script>
+
+</body>
+</html>
